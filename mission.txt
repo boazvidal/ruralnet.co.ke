@@ -1,8 +1,14 @@
-Mission statement 
-RICT’s mission is to understand what our students and businesses hope to achieve and dedicate our computer training and development to the fulfillment of those goals.
+ Our Mission Statement
+To provide accessible, affordable, practical, and quality ICT and accounting education that equips learners with industry-relevant skills, professional competencies, innovation, and ethical values necessary for employment, entrepreneurship, and lifelong learning.
 
-The computer training provided is contributing visibly and substantially to the fulfillment of our area business's strategies.
+Through hands-on training, modern technology, dedicated instruction, and strong industry-oriented learning, we are committed to bridging the digital and skills gap between rural and urban communities while creating opportunities for personal and professional growth.
 
-RICT will maintain financial balance, charge a value for our services, and deliver an even higher value to our clients. RICT will make computer user techniques accessible to hundreds of computer users who would otherwise not have the updated knowledge to use them. RICT will make a profit and generate cash.
-
-The Academy will provide a rewarding work environment and fair compensation to our employees; ultimately provide excellent value to our customers and a fair return to our owners.
+ Our Core Values
+At RuralNet Training College, our operations and training are guided by the following core values:
+1. Excellence: Maintaining high standards in teaching, learning, and professional development.
+2. Integrity: Promoting honesty, accountability, transparency, and ethical conduct.
+3. Innovation: Embracing emerging technologies and creative approaches to learning.
+4. Accessibility: Making quality technical and professional education accessible to all.
+5. Practical Competence: Prioritising hands-on training and skills that address real-world needs.
+6. Inclusivity: Providing equal learning opportunities regardless of background or geographical location.
+7. Lifelong Learning: Encouraging continuous personal, academic, and professional development.
