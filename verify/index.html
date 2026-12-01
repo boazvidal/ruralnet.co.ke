@@ -445,10 +445,9 @@
    <script>
     // Admission Database
     const correctCodes = [
-        "RICT/27/LV1&2/007569",
+        "RTC/27/LV1&2/007569",
         "OLIVIA-2016#",
         "BOAZ-2016#",
-        "BRENDA-ANALYST/2026/001",
         "BRIAN-WEB<DEVELOPER/2026/002>"
     ];
 
@@ -459,6 +458,8 @@
         if (correctCodes.includes(entered)) {
             window.location.href = "../loaders/loaddownload.html";
         } else if (entered === "RICTACADEMY/2025-2026/LV1&2/007569") {
+            document.getElementById("error").textContent = "Expired Admission.";
+        } else if (entered === "RICT/26/LV1&2/007569") {
             document.getElementById("error").textContent = "Expired Admission.";
         } else {
             document.getElementById("error").textContent = "X Incorrect Code. Try Again";
@@ -483,7 +484,6 @@ function openInfoPopup() {
 function closeInfoPopup() {
   document.getElementById("infoPopup").classList.remove("show");
 }
-
 
 /* Automatically appear when page loads */
 window.addEventListener("load", function () {
