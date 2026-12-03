@@ -1183,7 +1183,26 @@ document.addEventListener('keydown', function(event) {
 
 });
 
+// MOBILE MENU TOGGLE
+const toggleBtn = document.getElementById('toggleBtn');
+const sidebar = document.getElementById('sidebar');
 
+toggleBtn.addEventListener('click', function() {
+    sidebar.classList.toggle('open');
+});
+
+// CLOSE SIDEBAR WHEN CLICKING OUTSIDE
+document.addEventListener('click', function(event) {
+
+    if (
+        sidebar.classList.contains('open') &&
+        !sidebar.contains(event.target) &&
+        !toggleBtn.contains(event.target)
+    ) {
+        sidebar.classList.remove('open');
+    }
+
+});
 </script>
 
 </body>
