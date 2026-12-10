@@ -53,6 +53,7 @@ body{
 
 .sidebar{
   width:280px;
+  flex-shrink:0;
   background:rgba(15,23,42,.96);
   backdrop-filter:blur(12px);
   border-right:1px solid var(--border);
@@ -157,7 +158,10 @@ body{
   box-shadow:0 10px 20px rgba(239,68,68,.3);
 }
 
-/* CONTENT */
+/* MOBILE SIDEBAR BACKDROP */
+.sidebar-backdrop{
+  display:none;
+}
 
 .content{
   flex:1;
@@ -546,14 +550,26 @@ footer p{
 
   .sidebar{
     position:fixed;
-    left:-100%;
+    left:0;
     top:0;
-    width:280px;
+    width:min(280px, 85vw);
     height:100vh;
+    height:100dvh;
+    transform:translateX(-105%);
+    transition:transform .35s ease;
+    z-index:3001;
   }
 
   .sidebar.open{
-    left:0;
+    transform:translateX(0);
+  }
+
+  .sidebar-backdrop.show{
+    display:block;
+    position:fixed;
+    inset:0;
+    background:rgba(2,6,23,.58);
+    z-index:3000;
   }
 
   .toggle-btn{
@@ -600,34 +616,13 @@ footer p{
 
 <body>
 
-<script>
-document.addEventListener('contextmenu', event => event.preventDefault());
-document.onkeydown = function(e){
-if(e.keyCode == 123){
-return false;
-}
 
-if(e.ctrlKey && e.shiftKey && (
-e.keyCode === 73 ||
-e.keyCode === 74 ||
-e.keyCode === 67
-)){
-return false;
-}
-if(e.ctrlKey && e.keyCode === 85){
-return false;
-}
-if(e.ctrlKey && e.keyCode === 67){
-return false;
-}
-};
-</script>
 
 <!-- SIDEBAR -->
 <div class="sidebar" id="sidebar">
   <div>
     <div class="logo-section">
-      <img src="images/evaline.png">
+      <img src="../images/evaline.png" alt="Evaline Onyango">
       <h2>Evaline Onyango</h2>
       <p>Student Dashboard</p>
     </div>
@@ -652,9 +647,12 @@ return false;
   </div>
 </div>
 
+<!-- Mobile sidebar backdrop -->
+<div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+
 <!-- CONTENT -->
 <div class="content">
-  <button class="toggle-btn" id="toggleBtn">☰</button>
+  <button class="toggle-btn" id="toggleBtn" type="button" aria-label="Open navigation menu" aria-controls="sidebar" aria-expanded="false">☰</button>
   <div class="topbar">
     <div>
     <h1>Student Portal</h1>
@@ -858,10 +856,9 @@ return false;
       </div>
     </div>
   </div>
-</div>
 
-<div class="card">
-  <h2>Fee Payment</h2>
+  <div class="card">
+    <h2>Fee Payment</h2>
   <div class="notice">
     <p>Confirm fee status with the administrator.</p>
   </div>
@@ -916,9 +913,7 @@ return false;
 </tr>
 
 </table>
-
-</div>
-
+  </div>
 </div>
 
 <!-- ASSIGNMENTS -->
@@ -989,17 +984,17 @@ Open intro Assessment
 </div>
 
 <!-- E-LIBRARY FLOATING MODAL -->
-<div class="elibrary-overlay" id="elibraryModal"
+<div class="elibrary-overlay" id="elibraryModal" role="dialog" aria-modal="true" aria-labelledby="elibraryTitle" aria-hidden="true"
      onclick="closeELibraryOutside(event)">
 
     <div class="elibrary-modal">
         <!-- MODAL HEADER -->
         <div class="elibrary-header">
             <div>
-                <h2>📚 RuralNet E-Library</h2>
+                <h2 id="elibraryTitle">📚 RuralNet E-Library</h2>
                 <p>Learning Resources & Academic Materials</p>
             </div>
-            <button class="elibrary-close"
+            <button class="elibrary-close" type="button"
                     onclick="closeELibrary()"
                     title="Close E-Library">
                 &times;
@@ -1011,7 +1006,8 @@ Open intro Assessment
             <iframe
                 src="../downloads-e-lib.html"
                 title="RuralNet E-Library"
-                loading="lazy">
+                loading="lazy"
+                referrerpolicy="strict-origin-when-cross-origin">
             </iframe>
         </div>
     </div>
@@ -1060,62 +1056,87 @@ Open intro Assessment
 </div>
 
 <script>
-function showSection(id, event){
-    // Hide all sections
-    document.querySelectorAll('.section').forEach(section=>{
+/* =========================================================
+   RURALNET STUDENT DASHBOARD
+   Navigation, mobile sidebar and E-Library modal controls
+   ========================================================= */
+
+const sidebar = document.getElementById('sidebar');
+const toggleBtn = document.getElementById('toggleBtn');
+const sidebarBackdrop = document.getElementById('sidebarBackdrop');
+const elibraryModal = document.getElementById('elibraryModal');
+
+let previousActiveMenu = null;
+
+/* Close the mobile sidebar */
+function closeSidebar() {
+    sidebar.classList.remove('open');
+    sidebarBackdrop.classList.remove('show');
+    sidebarBackdrop.setAttribute('aria-hidden', 'true');
+    toggleBtn.setAttribute('aria-expanded', 'false');
+}
+
+/* Open or close the mobile sidebar */
+function toggleSidebar() {
+    const isOpen = sidebar.classList.toggle('open');
+
+    sidebarBackdrop.classList.toggle('show', isOpen);
+    sidebarBackdrop.setAttribute('aria-hidden', String(!isOpen));
+    toggleBtn.setAttribute('aria-expanded', String(isOpen));
+}
+
+/* Display a dashboard section */
+function showSection(id, event) {
+    const selectedSection = document.getElementById(id);
+
+    if (!selectedSection) {
+        console.error('Dashboard section not found:', id);
+        return;
+    }
+
+    document.querySelectorAll('.section').forEach(section => {
         section.classList.remove('active');
     });
 
-    // Display selected section
-    document.getElementById(id).classList.add('active');
+    selectedSection.classList.add('active');
 
-    // Remove active status from all menu items
-    document.querySelectorAll('.nav li').forEach(item=>{
+    document.querySelectorAll('.nav li').forEach(item => {
         item.classList.remove('active');
     });
 
-    // Highlight selected menu item
-    if(event){
+    if (event && event.currentTarget) {
         event.currentTarget.classList.add('active');
     }
 
-    // Close sidebar on mobile
-    sidebar.classList.remove('open');
+    closeSidebar();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-// OPEN E-LIBRARY
-let previousActiveMenu = null;
-
+/* Open E-Library in the floating modal */
 function openELibrary(event) {
-
     previousActiveMenu = document.querySelector('.nav li.active');
 
     document.querySelectorAll('.nav li').forEach(item => {
         item.classList.remove('active');
     });
 
-    event.currentTarget.classList.add('active');
+    if (event && event.currentTarget) {
+        event.currentTarget.classList.add('active');
+    }
 
-    document.getElementById('elibraryModal')
-        .classList.add('show');
-
-    // Prevent background scrolling
+    elibraryModal.classList.add('show');
+    elibraryModal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
 
-    // Close sidebar on mobile
-    sidebar.classList.remove('open');
+    closeSidebar();
 }
 
-
-// CLOSE E-LIBRARY
+/* Close E-Library and restore the previously selected tab */
 function closeELibrary() {
-
-    document.getElementById('elibraryModal')
-        .classList.remove('show');
-
+    elibraryModal.classList.remove('show');
+    elibraryModal.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
 
-    // Restore previously selected dashboard tab
     document.querySelectorAll('.nav li').forEach(item => {
         item.classList.remove('active');
     });
@@ -1123,50 +1144,41 @@ function closeELibrary() {
     if (previousActiveMenu) {
         previousActiveMenu.classList.add('active');
     }
+
+    previousActiveMenu = null;
 }
 
-
-// CLOSE WHEN CLICKING OUTSIDE THE BOX
+/* Close the modal only when the dark background is clicked */
 function closeELibraryOutside(event) {
-
-    if (event.target.id === 'elibraryModal') {
+    if (event.target === elibraryModal) {
         closeELibrary();
     }
 }
 
+/* Mobile menu events */
+toggleBtn.addEventListener('click', toggleSidebar);
+sidebarBackdrop.addEventListener('click', closeSidebar);
 
-// CLOSE USING ESCAPE KEY
+/* Close the modal/sidebar with Escape */
 document.addEventListener('keydown', function(event) {
-
     if (event.key === 'Escape') {
-
-        const modal = document.getElementById('elibraryModal');
-
-        if (modal.classList.contains('show')) {
+        if (elibraryModal.classList.contains('show')) {
             closeELibrary();
         }
+        closeSidebar();
     }
 });
 
-// MOBILE MENU TOGGLE
-const toggleBtn = document.getElementById('toggleBtn');
-const sidebar = document.getElementById('sidebar');
-
-toggleBtn.addEventListener('click', function() {
-    sidebar.classList.toggle('open');
-});
-
-// CLOSE SIDEBAR WHEN CLICKING OUTSIDE
-document.addEventListener('click', function(event) {
-
-    if (
-        sidebar.classList.contains('open') &&
-        !sidebar.contains(event.target) &&
-        !toggleBtn.contains(event.target)
-    ) {
-        sidebar.classList.remove('open');
+/* Keep the sidebar closed when switching to a desktop-sized window */
+window.addEventListener('resize', function() {
+    if (window.innerWidth > 900) {
+        closeSidebar();
     }
 });
+
+/* Initial accessibility state */
+toggleBtn.setAttribute('aria-expanded', 'false');
+elibraryModal.setAttribute('aria-hidden', 'true');
 </script>
 
 </body>
