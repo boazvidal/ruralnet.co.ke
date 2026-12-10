@@ -1,0 +1,962 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Information System</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        header {
+            background: #075e46;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        header h1 {
+            margin-bottom: 10px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 10px #00000012;
+        }
+
+        h2 {
+            color: #075e46;
+            margin-top: 0;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        input, select {
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 15px;
+            width: 100%;
+        }
+
+        input:focus, select:focus {
+            outline: 2px solid #16a34a;
+            border-color: transparent;
+        }
+
+        button {
+            padding: 12px 18px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+            margin-top: 15px;
+        }
+
+        button:hover {
+            opacity: 0.85;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .save-btn {
+            background: #087f5b;
+            color: white;
+        }
+
+        .view-btn {
+            background: #1d4ed8;
+            color: white;
+        }
+
+        .close-btn {
+            background: #64748b;
+            color: white;
+        }
+
+        .delete-btn {
+            background: #dc2626;
+            color: white;
+            padding: 7px 10px;
+            margin: 0;
+        }
+
+        #status {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        #recordsSection {
+            display: none;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            min-width: 850px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 11px;
+            text-align: left;
+        }
+
+        th {
+            background: #075e46;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f1f5f9;
+        }
+
+        footer {
+            text-align: center;
+            padding: 15px;
+            color: #64748b;
+        }
+
+        @media(max-width: 600px) {
+
+            body {
+                padding: 10px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .card {
+                padding: 16px;
+            }
+
+            header h1 {
+                font-size: 22px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- PAGE HEADER -->
+
+    <header>
+
+        <h1>STUDENT INFORMATION SYSTEM</h1>
+
+        <p>Student Registration and Records Management</p>
+
+        <p>RURALNET TRAINING COLLEGE</p>
+
+    </header>
+
+
+    <!-- STUDENT REGISTRATION FORM -->
+
+    <div class="card">
+
+        <h2>Student Registration Form</h2>
+
+        <form id="studentForm">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+
+                    <label for="studentName">Student Full Name</label>
+
+                    <input
+                        type="text"
+                        id="studentName"
+                        placeholder="Enter full name"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="admission">Admission Number</label>
+
+                    <input
+                        type="text"
+                        id="admission"
+                        placeholder="e.g. RN/001/2026"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="gender">Gender</label>
+
+                    <select id="gender" required>
+
+                        <option value="">Select Gender</option>
+
+                        <option value="Male">Male</option>
+
+                        <option value="Female">Female</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="phone">Phone Number</label>
+
+                    <input
+                        type="tel"
+                        id="phone"
+                        placeholder="Enter phone number"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="email">Email Address</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter email address">
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="course">Course</label>
+
+                    <select id="course" required>
+
+                        <option value="">Select Course</option>
+
+                        <option value="ICT Essentials">ICT Essentials</option>
+
+                        <option value="Web Development">Web Development</option>
+
+                        <option value="Python Programming">Python Programming</option>
+
+                        <option value="Data Analysis">Data Analysis</option>
+
+                        <option value="Graphic Design">Graphic Design</option>
+
+                        <option value="Accounting">Accounting</option>
+
+                        <option value="QuickBooks">QuickBooks</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="regDate">Date of Registration</label>
+
+                    <input
+                        type="date"
+                        id="regDate"
+                        required>
+
+                </div>
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="save-btn"
+                id="saveBtn">
+
+                Save Student Information
+
+            </button>
+
+
+            <p id="status" aria-live="polite"></p>
+
+        </form>
+
+    </div>
+
+
+    <!-- VIEW STUDENTS BUTTON -->
+
+    <div class="card">
+
+        <h2>Student Records</h2>
+
+        <p>Click the button below to view registered students.</p>
+
+        <button
+            type="button"
+            class="view-btn"
+            id="viewBtn">
+
+            View Students
+
+        </button>
+
+    </div>
+
+
+    <!-- STUDENT RECORDS TABLE -->
+
+    <div class="card" id="recordsSection">
+
+        <h2>Registered Students</h2>
+
+        <p id="recordCount">Total Students: 0</p>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>No.</th>
+                        <th>Full Name</th>
+                        <th>Admission No.</th>
+                        <th>Gender</th>
+                        <th>Phone</th>
+                        <th>Email</th>
+                        <th>Course</th>
+                        <th>Registration Date</th>
+                        <th>Action</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody id="studentTable">
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <button
+            type="button"
+            class="close-btn"
+            id="closeBtn">
+
+            Close Table
+
+        </button>
+
+    </div>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        Developed for ICT Database Practical Lessons
+
+    </footer>
+
+</div>
+
+
+<!-- FIREBASE AND JAVASCRIPT -->
+
+<script type="module">
+
+
+    // ==========================================
+    // STEP 1: IMPORT FIREBASE SDK FUNCTIONS
+    // ==========================================
+
+
+    import {
+        initializeApp
+    } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+
+
+    import {
+        getAnalytics,
+        isSupported
+    } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
+
+
+    import {
+        getFirestore,
+        collection,
+        addDoc,
+        getDocs,
+        deleteDoc,
+        doc
+    } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+
+    // ==========================================
+    // STEP 2: FIREBASE CONFIGURATION
+    // ==========================================
+    const firebaseConfig = {
+        apiKey: "AIzaSyCvaBbdVxXAEjjfxj0I0BZveza2bX5QqGE",
+        authDomain: "students-211f3.firebaseapp.com",
+        projectId: "students-211f3",
+        storageBucket: "students-211f3.firebasestorage.app",
+        messagingSenderId: "965549931248",
+        appId: "1:965549931248:web:aac491d7f05a93c0dfa035",
+        measurementId: "G-34Z32PMFJJ"
+
+    };
+    // ==========================================
+    // STEP 3: INITIALIZE FIREBASE
+    // ==========================================
+
+
+    const app = initializeApp(firebaseConfig);
+
+
+    // CONNECT TO FIRESTORE DATABASE
+
+    const db = getFirestore(app);
+
+
+    // INITIALIZE ANALYTICS WHEN SUPPORTED
+
+    isSupported()
+        .then(function(supported) {
+
+            if(supported) {
+
+                getAnalytics(app);
+
+                console.log("Firebase Analytics initialized.");
+
+            }
+
+        })
+        .catch(function(error) {
+
+            console.log("Analytics unavailable:", error);
+
+        });
+
+
+    console.log("Firebase connected successfully!");
+
+
+
+    // ==========================================
+    // STEP 4: SELECT HTML ELEMENTS
+    // ==========================================
+
+
+    const studentForm =
+        document.getElementById("studentForm");
+
+
+    const statusMessage =
+        document.getElementById("status");
+
+
+    const studentTable =
+        document.getElementById("studentTable");
+
+
+    const recordsSection =
+        document.getElementById("recordsSection");
+
+
+    const recordCount =
+        document.getElementById("recordCount");
+
+
+    const saveBtn =
+        document.getElementById("saveBtn");
+
+
+
+    // ==========================================
+    // STEP 5: SET TODAY'S DATE
+    // ==========================================
+
+
+    function getTodayDate() {
+
+        const today = new Date();
+
+        const year = today.getFullYear();
+
+        const month = String(
+            today.getMonth() + 1
+        ).padStart(2, "0");
+
+        const day = String(
+            today.getDate()
+        ).padStart(2, "0");
+
+        return `${year}-${month}-${day}`;
+
+    }
+
+
+    document.getElementById("regDate").value =
+        getTodayDate();
+
+
+
+    // ==========================================
+    // STEP 6: SAVE STUDENT INFORMATION
+    // ==========================================
+
+
+    studentForm.addEventListener("submit", async function(event) {
+
+
+        // PREVENT PAGE RELOAD
+
+        event.preventDefault();
+
+
+        saveBtn.disabled = true;
+
+        saveBtn.textContent = "Saving...";
+
+        statusMessage.textContent = "";
+
+
+        try {
+
+
+            // COLLECT STUDENT INFORMATION
+
+            const student = {
+
+                name: document.getElementById("studentName").value.trim(),
+
+                admission: document.getElementById("admission").value.trim(),
+
+                gender: document.getElementById("gender").value,
+
+                phone: document.getElementById("phone").value.trim(),
+
+                email: document.getElementById("email").value.trim(),
+
+                course: document.getElementById("course").value,
+
+                regDate: document.getElementById("regDate").value
+
+            };
+
+
+            // SAVE INFORMATION TO FIRESTORE
+
+            await addDoc(
+
+                collection(db, "students"),
+
+                student
+
+            );
+
+
+            // DISPLAY SUCCESS MESSAGE
+
+            statusMessage.textContent =
+                "Student information saved successfully!";
+
+            statusMessage.style.color = "green";
+
+
+            // CLEAR THE FORM
+
+            studentForm.reset();
+
+
+            // RESET REGISTRATION DATE
+
+            document.getElementById("regDate").value =
+                getTodayDate();
+
+
+            // REFRESH TABLE IF IT IS ALREADY OPEN
+
+            if(recordsSection.style.display === "block") {
+
+                await loadStudents();
+
+            }
+
+
+        } catch(error) {
+
+
+            console.error("Saving error:", error);
+
+
+            statusMessage.textContent =
+                "Error saving information: " + error.message;
+
+            statusMessage.style.color = "red";
+
+
+        } finally {
+
+
+            saveBtn.disabled = false;
+
+            saveBtn.textContent =
+                "Save Student Information";
+
+        }
+
+    });
+
+
+
+    // ==========================================
+    // STEP 7: RETRIEVE STUDENT RECORDS
+    // ==========================================
+
+
+    async function loadStudents() {
+
+
+        // CLEAR PREVIOUS TABLE DATA
+
+        studentTable.innerHTML = "";
+
+
+        recordCount.textContent = "Loading records...";
+
+
+        try {
+
+
+            // GET DOCUMENTS FROM FIRESTORE
+
+            const querySnapshot = await getDocs(
+
+                collection(db, "students")
+
+            );
+
+
+            let number = 0;
+
+
+            // LOOP THROUGH EACH STUDENT DOCUMENT
+
+            querySnapshot.forEach(function(documentSnapshot) {
+
+
+                number++;
+
+
+                const student = documentSnapshot.data();
+
+
+                // CREATE A TABLE ROW
+
+                const row = document.createElement("tr");
+
+
+                // STUDENT INFORMATION TO DISPLAY
+
+                const values = [
+
+                    number,
+
+                    student.name,
+
+                    student.admission,
+
+                    student.gender,
+
+                    student.phone,
+
+                    student.email || "",
+
+                    student.course,
+
+                    student.regDate
+
+                ];
+
+
+                // CREATE TABLE CELLS
+
+                values.forEach(function(value) {
+
+
+                    const cell = document.createElement("td");
+
+
+                    cell.textContent = value ?? "";
+
+
+                    row.appendChild(cell);
+
+
+                });
+
+
+
+                // ==================================
+                // CREATE DELETE BUTTON
+                // ==================================
+
+
+                const actionCell =
+                    document.createElement("td");
+
+
+                const deleteButton =
+                    document.createElement("button");
+
+
+                deleteButton.textContent = "Delete";
+
+
+                deleteButton.className = "delete-btn";
+
+
+                deleteButton.addEventListener(
+                    "click",
+                    async function() {
+
+
+                        const confirmDelete = confirm(
+
+                            "Are you sure you want to delete this student?"
+
+                        );
+
+
+                        if(confirmDelete) {
+
+
+                            try {
+
+
+                                // DELETE STUDENT FROM FIRESTORE
+
+                                await deleteDoc(
+
+                                    doc(
+
+                                        db,
+
+                                        "students",
+
+                                        documentSnapshot.id
+
+                                    )
+
+                                );
+
+
+                                alert(
+                                    "Student record deleted successfully!"
+                                );
+
+
+                                // REFRESH TABLE
+
+                                await loadStudents();
+
+
+                            } catch(error) {
+
+
+                                console.error(error);
+
+
+                                alert(
+                                    "Delete failed: " + error.message
+                                );
+
+
+                            }
+
+                        }
+
+                    }
+                );
+
+
+                actionCell.appendChild(deleteButton);
+
+
+                row.appendChild(actionCell);
+
+
+                studentTable.appendChild(row);
+
+
+            });
+
+
+
+            // ==================================
+            // DISPLAY TOTAL STUDENT COUNT
+            // ==================================
+
+
+            recordCount.textContent =
+                "Total Students: " + number;
+
+
+
+            // DISPLAY MESSAGE IF NO RECORDS EXIST
+
+            if(number === 0) {
+
+
+                const row = document.createElement("tr");
+
+
+                const cell = document.createElement("td");
+
+
+                cell.colSpan = 9;
+
+
+                cell.textContent =
+                    "No student records found.";
+
+
+                cell.style.textAlign = "center";
+
+
+                row.appendChild(cell);
+
+
+                studentTable.appendChild(row);
+
+
+            }
+
+
+        } catch(error) {
+
+
+            console.error("Retrieval error:", error);
+
+
+            recordCount.textContent =
+                "Unable to load records.";
+
+
+            alert(
+                "Unable to retrieve records: " + error.message
+            );
+
+
+        }
+
+    }
+
+
+
+    // ==========================================
+    // STEP 8: OPEN STUDENT RECORDS TABLE
+    // ==========================================
+
+
+    document.getElementById("viewBtn")
+
+    .addEventListener("click", async function() {
+
+
+        recordsSection.style.display = "block";
+
+
+        await loadStudents();
+
+
+    });
+
+
+
+    // ==========================================
+    // STEP 9: CLOSE STUDENT RECORDS TABLE
+    // ==========================================
+
+
+    document.getElementById("closeBtn")
+
+    .addEventListener("click", function() {
+
+
+        recordsSection.style.display = "none";
+
+
+    });
+
+
+
+</script>
+
+</body>
+
+</html>
